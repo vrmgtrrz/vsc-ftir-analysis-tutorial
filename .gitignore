@@ -1,0 +1,11 @@
+# Exported PNG figures (keep folder via .gitkeep)
+output/*
+!output/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Data files
+data/*.csv
