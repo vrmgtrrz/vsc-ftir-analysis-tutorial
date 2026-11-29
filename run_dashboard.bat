@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 echo Starting VSC FTIR Analysis Dashboard...
-echo (First-time setup may take 1-2 minutes to install packages.)
+echo (First-time setup may take a few minutes to install packages.)
 julia --project=. -e "using Pkg; Pkg.instantiate(); include(\"scripts/run_main_analysis.jl\")"
 if %errorlevel% neq 0 (
     echo.

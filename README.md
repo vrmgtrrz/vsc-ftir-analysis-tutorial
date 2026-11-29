@@ -95,7 +95,7 @@ YYMMDD_Type_SampleName_SpacerThickness_AngleOrRemarks.csv
 > ```
 > If macOS shows an "unidentified developer" warning on the first double-click, right-click the file and select **Open**.
 
-> **First-Time Launch Note:** The very first time you run either launcher, Julia will automatically download and precompile the required packages (`CSV`, `DataFrames`, `LsqFit`, and `GLMakie`) using `Project.toml` and `Manifest.toml`. This takes about **1–2 minutes**. Every launch afterward will start within seconds.
+> **First-Time Launch Note:** The very first time you run either launcher, Julia will automatically download and precompile the required packages (`CSV`, `DataFrames`, `LsqFit`, and `GLMakie`) using `Project.toml` and `Manifest.toml`. This takes about **a few minutes**. Every launch afterward will start within seconds.
 
 ---
 
@@ -131,7 +131,7 @@ YYMMDD_Type_SampleName_SpacerThickness_AngleOrRemarks.csv
 If you want to completely remove Julia and all downloaded packages from your laptop after the internship:
 
 1. **Save your figures & delete the project folder:** Copy any plots you want to keep out of `output/`, then delete the `vsc-ftir-analysis-tutorial` folder.
-2. **Remove cached Julia packages (~1–2 GB):**
+2. **Remove cached Julia packages (~2–3 GB):**
    * **Windows:** Press `Win + R`, type `%USERPROFILE%`, press **Enter**, and delete the `.julia` folder (and `.juliaup` if present).
    * **macOS:** Open **Terminal** and run:
      ```bash
