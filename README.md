@@ -11,7 +11,7 @@ Before running the tools for the first time, install **Julia** on your laptop:
 * **Windows:**
   * Open **PowerShell** or **Command Prompt** and run:
     ```powershell
-    winget install Julia.Julia -s winget
+    winget install Julialang.Juliaup -s winget
     ```
   * *Alternative:* Download and run the official Windows installer from [julialang.org/downloads](https://julialang.org/downloads/) (leave the default options checked so `julia` is added to your system PATH).
 * **macOS:**
@@ -138,5 +138,5 @@ If you want to completely remove Julia and all downloaded packages from your lap
      rm -rf ~/.julia ~/.juliaup
      ```
 3. **Uninstall Julia:**
-   * **Windows:** Go to **Settings → Apps → Installed apps**, find **Julia**, and select **Uninstall** (or run `winget uninstall Julia.Julia` in PowerShell).
+   * **Windows:** Go to **Settings → Apps → Installed apps**, find **Julia**, and select **Uninstall** (or run `winget uninstall Julialang.Juliaup` in PowerShell).
    * **macOS:** Drag **Julia** from your **Applications** folder to the Trash (or run `brew uninstall --cask julia` if installed via Homebrew).
