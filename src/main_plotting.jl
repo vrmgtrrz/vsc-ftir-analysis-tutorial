@@ -289,10 +289,8 @@ function plot_vsc_dashboard(
         out_dir = normpath(joinpath(@__DIR__, "..", "output"))
         mkpath(out_dir)
 
-        s_curr = coupled_specs[angle_idx[]]
-        ang_str = "$(Int(round(angles[angle_idx[]])))"
-        view_str = tg_crop.active[] ? "cropped" : "full"
-        fname = "$(s_curr.sample)_highlight-$(ang_str)deg_$(view_str).png"
+        set_tag = isempty(cavity_spec.remarks) ? "" : "_$(cavity_spec.remarks)"
+        fname = "fit_check_$(bare_spec.sample)$(set_tag).png"
         out_path = joinpath(out_dir, fname)
 
         save(out_path, fig; px_per_unit = 2)

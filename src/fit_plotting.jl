@@ -201,7 +201,9 @@ function plot_fit_diagnostics(
     on(btn_save.clicks) do _
         out_dir = normpath(joinpath(@__DIR__, "..", "output"))
         mkpath(out_dir)
-        fname = "$(bare_spec.sample)_fit_residuals_$(Int(wmin))-$(Int(wmax)).png"
+        tag_str = !isempty(cavity_spec.remarks) ? cavity_spec.remarks : bare_spec.remarks
+        set_tag = isempty(tag_str) ? "" : "_$(tag_str)"
+        fname = "$(bare_spec.sample)_fit_residuals_$(Int(wmin))-$(Int(wmax))$(set_tag).png"
         out_path = joinpath(out_dir, fname)
         save(out_path, fig; px_per_unit = 2)
         lbl_status.text = "Saved: output/$(fname)"
