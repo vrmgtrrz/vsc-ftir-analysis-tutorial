@@ -50,11 +50,13 @@ vsc-ftir-analysis-tutorial/
 
 ## 3. Preparing Your Data (`data/` Folder)
 
-Export your spectra from the JASCO FTIR software as `.csv` files and place them directly inside the `data/` folder. To ensure the program automatically recognizes each measurement type, spacer thickness, and incidence angle, name your files using this format:
+Export your spectra from the JASCO FTIR software as `.csv` files and place them directly inside the `data/` folder. To ensure the program automatically recognizes each measurement type, mirror/cavity type, spacer thickness, and incidence angle, name your files using this format:
 
 ```text
 YYMMDD_Type_SampleName_SpacerThickness_AngleOrRemarks.csv
 ```
+
+Place the mirror or cavity name (such as `DBR`, `Dichroic`, or `Gold`) immediately **between the solvent name and the spacer thickness**.
 
 ### Required Spectra (Use a Single Spacer Thickness per Run)
 
@@ -62,16 +64,20 @@ YYMMDD_Type_SampleName_SpacerThickness_AngleOrRemarks.csv
    - Example: `250422_Abs_1M_NH4SCN_DMF_CaF2_12-0um.csv`
    - `Type` must be `Abs`.
 2. **Solvent-Only Cavity (Transmittance):**
-   - Example: `250213_Trans_DMSO_DBR_7-5um_00.csv`
-   - `Type` must be `Trans`, include `DBR` in the sample name, and omit any molarity prefix (e.g., `1M_`).
+   - Examples: `250213_Trans_DMSO_DBR_7-5um_00.csv` or `250422_Trans_DMSO_Dichroic_12-0um_00.csv`
+   - `Type` must be `Trans`, include the mirror/cavity name (e.g., `DBR`, `Dichroic`, `Gold`) before the spacer thickness, and omit any molarity prefix (e.g., `1M_`).
 3. **Vibrationally Strongly Coupled System (Angle-Resolved Transmittance):**
    - Examples:
      - `250422_Trans_1M_NH4SCN_DMF_DBR_7-5um_00.csv` ($0^\circ$)
      - `250422_Trans_1M_NH4SCN_DMF_DBR_7-5um_03.csv` ($3^\circ$)
-     - `250422_Trans_1M_NH4SCN_DMF_DBR_7-5um_06.csv` ($6^\circ$)
-   - `Type` must be `Trans`, include a molarity prefix (such as `1M_`) and `DBR` in the sample name, and end with the incidence angle in degrees (`00`, `03`, `06`, etc.).
+     - `250422_Trans_1M_NH4SCN_DMSO_Dichroic_12-0um_06.csv` ($6^\circ$)
+   - `Type` must be `Trans`, include a molarity prefix (such as `1M_` or `2M_`), place the mirror/cavity name before the spacer thickness, and include the incidence angle in degrees right after the spacer (`00`, `03`, `06`, etc.).
 
-*(Notes: Use a hyphen `-` instead of a decimal point in the spacer thickness, e.g., `7-5um` for $7.5\,\mu\text{m}$. Only `.csv` files placed directly in `data/` are analyzed—subfolders such as `data/test_data/` or your own backup folders inside `data/` are ignored automatically.)*
+### Data Organization Notes
+
+- **Spacer Thickness:** Use a hyphen `-` instead of a decimal point (e.g., `7-5um` for $7.5\,\mu\text{m}$).
+- **Subfolders Are Ignored:** Only `.csv` files placed directly in `data/` are analyzed—subfolders such as `data/test_data/` or your own backup folders inside `data/` are ignored automatically.
+- **Multiple Angle-Resolved Sets:** If you collect repeat angle sweeps (e.g., `..._7-5um_00.csv` for Set 1 and `..._7-5um_00_set2.csv` for Set 2), keep extra sets inside a subfolder in `data/` (such as `data/set2/`) and analyze **one set at a time** in the top-level `data/` folder. To switch sets, move the first set's coupled `.csv` files into a subfolder and move the second set's files into `data/`.
 
 ---
 
@@ -123,7 +129,7 @@ YYMMDD_Type_SampleName_SpacerThickness_AngleOrRemarks.csv
 ## 6. Troubleshooting
 
 - **`'julia' is not recognized...` (Windows) or `command not found: julia` (macOS):** Julia is either not installed yet or was not added to your system PATH. Re-run the Julia installer and restart your computer.
-- **Window closes immediately with an error:** Check that `data/` contains at least one bare `Abs` file, one solvent-only `DBR` `Trans` file, and at least one coupled `DBR` `Trans` file following the naming format in Section 3.
+- **Window closes immediately with an error:** Check that `data/` contains at least one bare `Abs` file, one solvent-only cavity `Trans` file, and at least one coupled cavity `Trans` file following the naming format in Section 3 (ensuring the mirror/cavity name sits right before the spacer thickness).
 - **Verify with the reference dataset (`data/test_data/`):** If your own dataset fails to load or fit properly, temporarily move your `.csv` files into a backup subfolder inside `data/`, copy the files from `data/test_data/` into `data/`, and run the launcher to confirm the software setup works as expected. Compare your filenames and CSV format against the files in `data/test_data/`.
 
 ---
