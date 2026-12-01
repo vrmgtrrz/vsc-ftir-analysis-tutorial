@@ -102,7 +102,7 @@ function plot_vsc_dashboard(
         lines!(ax_bare, bf.w_fit, bf.y_fit,
             color = :black, linestyle = :dash, linewidth = 1.6, label = "$(shape_tag) Fit")
         bare_fit_text = "ωvib₀ = $(Integer(round(bf.w0, digits=0))) cm⁻¹\nFWHM = $(Integer(round(bf.fwhm, digits=0))) cm⁻¹ ($(shape_tag))"
-        axislegend(ax_bare, position = :lt, labelsize = 14, padding = (6, 6, 3, 3), nbanks = 2)
+        axislegend(ax_bare, position = :lt, labelsize = 14, padding = (6, 6, 3, 3), nbanks = 1)
     end
 
     # Solvent cavity spectrum + Lorentzian mode fits overlay
@@ -132,7 +132,7 @@ function plot_vsc_dashboard(
             )
             push!(cav_mode_texts, t)
         end
-        axislegend(ax_cav, position = :lt, labelsize = 14, padding = (6, 6, 3, 3), nbanks = 2)
+        axislegend(ax_cav, position = :rt, labelsize = 14, padding = (6, 6, 3, 3))
     end
 
     w0_label_pos = Observable(Point2f(w0_ref + 10.0, 1.0))
@@ -233,11 +233,24 @@ function plot_vsc_dashboard(
     if !isnan(disp_fit.theta_zero)
         vlines!(ax_disp, [disp_fit.theta_zero],
             color = (:purple, 0.85), linestyle = :dash, linewidth = 2.0)
-        text!(ax_disp, disp_fit.theta_zero + 0.5, disp_fit.eval_cav(disp_fit.theta_zero) + 10.0,
-            text = text_rabi_min,
-            align = (:left, :bottom), offset = (0, 4),
-            fontsize = 16, font = :bold, color = :purple
-        )
+# Flip label to the left of the vertical θ₀ line when θ₀ is near the right edge
+    # (You can use `theta_0 > 13.0` or make it relative to the angle range: `theta_0 > maximum(angles) - 5.0`)
+    theta_zero   = res.disp_fit.theta_zero
+    y_rabi_label = 0.5 * (res.bare.w0[1] + res.disp_fit.eval_up(theta_zero))
+    place_left   = theta_zero > maximum(angles) - 5.0
+    x_offset     = place_left ? -0.35 : 0.35
+    h_align      = place_left ? :right : :left
+
+    text!(
+        ax_disp,
+        theta_zero + x_offset,
+        y_rabi_label;
+        text     = "Ω_R_min = $(round(Int, res.disp_fit.omega_R)) cm⁻¹\nθ₀ = $(round(Int, theta_zero))°",
+        align    = (h_align, :center),
+        color    = :purple,
+        fontsize = 18,
+        font     = :bold
+    )
     end
 
     # 5. Current slider angle tracker

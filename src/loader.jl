@@ -47,8 +47,6 @@ function parse_filename(filepath::AbstractString)
         remarks_str = ""
     end
 
-    angle_val = occursin(r"^\d+(?:\.\d+)?$", remarks_str) ? parse(Float64, remarks_str) : nothing
-
     return (
         filename  = fname,
         date      = date_str,
