@@ -302,18 +302,18 @@ function analyze_vsc(
 
     for s in coupled_specs
         df_sub = select_range(s.data; mode=mode, range=range)
-        # Low prominence threshold catches weak polariton branches at large detuning
-        peaks = find_spectral_peaks(df_sub; min_prominence=0.005)
+        # 0.01 %T filters out flat valley-floor ripples while catching weak UP/LP branches
+        peaks = find_spectral_peaks(df_sub; min_prominence=0.01)
 
-        # Bound search window well inside half the cavity FSR to avoid m ± 1 modes
+        # Bound search window well inside half the cavity FSR to exclude m ± 1 modes
         max_shift = isnothing(s.spacer_um) ? 75.0 : min(75.0, 0.30 * (1e4 / (2.0 * 1.45 * s.spacer_um)))
 
-        lp_candidates = filter(r -> (w0_ref - max_shift) <= r.wavenumber < (w0_ref - 3.0), peaks)
-        up_candidates = filter(r -> (w0_ref + 3.0) < r.wavenumber <= (w0_ref + max_shift), peaks)
+        lp_candidates = filter(r -> (w0_ref - max_shift) <= r.wavenumber < (w0_ref - 12.0), peaks)
+        up_candidates = filter(r -> (w0_ref + 12.0) < r.wavenumber <= (w0_ref + max_shift), peaks)
 
-        # Pick the polariton branch closest to ω₀ rather than the globally tallest peak
-        lp_row = nrow(lp_candidates) > 0 ? lp_candidates[argmin(abs.(lp_candidates.wavenumber .- w0_ref)), :] : nothing
-        up_row = nrow(up_candidates) > 0 ? up_candidates[argmin(abs.(up_candidates.wavenumber .- w0_ref)), :] : nothing
+        # Pick the most prominent peak within the bounded polariton window
+        lp_row = nrow(lp_candidates) > 0 ? lp_candidates[argmax(lp_candidates.prominence), :] : nothing
+        up_row = nrow(up_candidates) > 0 ? up_candidates[argmax(up_candidates.prominence), :] : nothing
 
         w_lp = isnothing(lp_row) ? missing : lp_row.wavenumber
         t_lp = isnothing(lp_row) ? missing : lp_row.amplitude
