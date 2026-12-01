@@ -2,7 +2,7 @@ using GLMakie
 using DataFrames
 
 """
-    plot_fit_diagnostics(spectra::Vector{FTIRSpectrum}; crop_range::Tuple{Float64,Float64}=(1990.0, 2200.0))
+    plot_fit_diagnostics(spectra::Vector{FTIRSpectrum}; crop_range::Tuple{Float64,Float64}=(1990.0, 2150.0))
 
 Launches a 6-panel GLMakie figure (3 spectra on top, 3 aligned residual plots on bottom)
 over `crop_range` (default 1990–2200 cm⁻¹) comparing:
@@ -12,7 +12,7 @@ over `crop_range` (default 1990–2200 cm⁻¹) comparing:
 """
 function plot_fit_diagnostics(
     spectra::Vector{FTIRSpectrum};
-    crop_range::Tuple{Float64,Float64} = (1900.0, 2200.0)
+    crop_range::Tuple{Float64,Float64} = (1950.0, 2150.0)
 )
 
     bare_specs    = filter(s -> classify_role(s) == :bare, spectra)

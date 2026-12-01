@@ -9,11 +9,11 @@ include(joinpath(ROOT, "src", "fit_plotting.jl"))
 # 1. Load all FTIR CSV files in data/
 spectra = load_folder(joinpath(ROOT, "data"))
 
-# 2. Launch 6-panel Gaussian/Lorentzian fit & residual diagnostic window (1900–2200 cm⁻¹)
-diag = plot_fit_diagnostics(spectra; crop_range = (1900.0, 2200.0))
+# 2. Launch 6-panel Gaussian/Lorentzian fit & residual diagnostic window (1950–2150 cm⁻¹)
+diag = plot_fit_diagnostics(spectra; crop_range = (1950.0, 2150.0))
 
 # 3. Print compact fit comparison summary in terminal
-println("\n=== Lineshape Fit Comparison (1900–2200 cm⁻¹) ===")
+println("\n=== Lineshape Fit Comparison (1950–2150 cm⁻¹) ===")
 spectra_names = ["Bare (Gaussian)", "Bare (Lorentzian)"]
 centers       = [round(diag.bare_gau.w0, digits = 1), round(diag.bare_lor.w0, digits = 1)]
 fwhms         = [round(diag.bare_gau.fwhm, digits = 1), round(diag.bare_lor.fwhm, digits = 1)]

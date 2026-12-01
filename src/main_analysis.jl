@@ -290,7 +290,7 @@ function analyze_vsc(
         end
     end
 
-    # 3. Coupled system polariton tracking (bracketed within ±100 cm⁻¹ of ω₀)
+    # 3. Coupled system polariton tracking (excludes adjacent m ± 1 cavity modes)
     polariton_summary = DataFrame(
         angle_deg = Float64[],
         w_LP      = Union{Float64, Missing}[],
@@ -302,13 +302,18 @@ function analyze_vsc(
 
     for s in coupled_specs
         df_sub = select_range(s.data; mode=mode, range=range)
-        peaks = find_spectral_peaks(df_sub; min_prominence=0.05)
+        # Low prominence threshold catches weak polariton branches at large detuning
+        peaks = find_spectral_peaks(df_sub; min_prominence=0.005)
 
-        lp_candidates = filter(r -> (w0_ref - 100.0) <= r.wavenumber < w0_ref, peaks)
-        up_candidates = filter(r -> w0_ref < r.wavenumber <= (w0_ref + 100.0), peaks)
+        # Bound search window well inside half the cavity FSR to avoid m ± 1 modes
+        max_shift = isnothing(s.spacer_um) ? 75.0 : min(75.0, 0.30 * (1e4 / (2.0 * 1.45 * s.spacer_um)))
 
-        lp_row = nrow(lp_candidates) > 0 ? lp_candidates[argmax(lp_candidates.prominence), :] : nothing
-        up_row = nrow(up_candidates) > 0 ? up_candidates[argmax(up_candidates.prominence), :] : nothing
+        lp_candidates = filter(r -> (w0_ref - max_shift) <= r.wavenumber < (w0_ref - 3.0), peaks)
+        up_candidates = filter(r -> (w0_ref + 3.0) < r.wavenumber <= (w0_ref + max_shift), peaks)
+
+        # Pick the polariton branch closest to ω₀ rather than the globally tallest peak
+        lp_row = nrow(lp_candidates) > 0 ? lp_candidates[argmin(abs.(lp_candidates.wavenumber .- w0_ref)), :] : nothing
+        up_row = nrow(up_candidates) > 0 ? up_candidates[argmin(abs.(up_candidates.wavenumber .- w0_ref)), :] : nothing
 
         w_lp = isnothing(lp_row) ? missing : lp_row.wavenumber
         t_lp = isnothing(lp_row) ? missing : lp_row.amplitude

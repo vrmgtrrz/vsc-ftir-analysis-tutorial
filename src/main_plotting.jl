@@ -19,12 +19,12 @@ function set_window_limits!(ax::Axis, wn::AbstractVector, val::AbstractVector, w
 end
 
 """
-    plot_vsc_dashboard(spectra::Vector{FTIRSpectrum}, res; crop_range::Tuple{Float64,Float64}=(1900.0, 2200.0))
+    plot_vsc_dashboard(spectra::Vector{FTIRSpectrum}, res; crop_range::Tuple{Float64,Float64}=(1950.0, 2150.0))
 """
 function plot_vsc_dashboard(
     spectra::Vector{FTIRSpectrum},
     res;
-    crop_range::Tuple{Float64,Float64} = (1900.0, 2200.0)
+    crop_range::Tuple{Float64,Float64} = (1950.0, 2150.0)
 )
     bare_specs    = filter(s -> classify_role(s) == :bare, spectra)
     cavity_specs  = filter(s -> classify_role(s) == :cavity, spectra)

@@ -31,7 +31,7 @@ end
 spectra = load_folder(joinpath(ROOT, "data"))
 
 # 2. Extract bare peak, solvent-cavity modes, and polariton dispersion
-res = analyze_vsc(spectra; mode = :cropped, range = (1900.0, 2200.0), bare_shape = :auto)
+res = analyze_vsc(spectra; mode = :cropped, range = (1950.0, 2150.0), bare_shape = :auto)
 
 # 3. Print clean terminal report (rounded to 1 decimal place)
 print_clean_table("Bare Sample", res.bare)
@@ -49,7 +49,7 @@ show(stdout, format_table(df_fit; digits = 1); eltypes = false, summary = false)
 println()
 
 # 4. Launch interactive GLMakie dashboard
-fig = plot_vsc_dashboard(spectra, res; crop_range = (1900.0, 2200.0))
+fig = plot_vsc_dashboard(spectra, res; crop_range = (1950.0, 2150.0))
 
 # Keep window alive when launched outside an interactive REPL (e.g., double-click)
 if !isinteractive()
